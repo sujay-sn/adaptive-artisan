@@ -40,12 +40,10 @@ export const profile: Profile = {
   role: 'Full-stack software engineer',
   title: 'Software Engineer',
   location: 'Boston, MA',
-  email: 'sn.s@northeastern.edu',
+  email: 'sujaysn46@gmail.com',
   github: 'https://github.com/sujay-sn',
   linkedin: 'https://linkedin.com/in/sujay-s-n',
-  // TODO(sujay): placeholder. Replace with the Google Drive share link
-  // ("Anyone with the link", Viewer) before launch.
-  resumeUrl: 'https://drive.google.com/file/d/RESUME_FILE_ID/view',
+  resumeUrl: 'https://drive.google.com/file/d/167Ja8OSBveQf21L6EpUo74QQuxeDxBl_/view',
   // TODO(sujay): add a portrait to public/ and set photo: '/portrait.webp'.
   summary:
     "Master's student in Computer Software Engineering at Northeastern University, graduating December 2026. Nearly three years at Accenture building healthcare platforms, and most recently distributed pipelines and LLM automation at GeodeChain.",
@@ -53,7 +51,7 @@ export const profile: Profile = {
     "I'm finishing a Master's in Computer Software Engineering at Northeastern University and graduate in December 2026.",
     'At Accenture I spent nearly three years on healthcare platforms: reusable React components across 15+ production sites, a rebuilt real-time search handling 2,000+ searches a day, and accessibility work that raised scores by 35%.',
     'Most recently, at GeodeChain, I built a distributed BullMQ pipeline that cut a full data refresh from 4 hours to 40 minutes, plus Playwright and Gemini automation that replaced 8 hours a week of manual data entry.',
-    'I also taught as a TA for web development at Northeastern, mentoring 60+ students through HTML, CSS, JavaScript, and responsive design.',
+    "I'm also a TA for web development at Northeastern, now in my second fall term, helping students through HTML, CSS, JavaScript, and responsive design.",
   ],
 };
 
@@ -77,6 +75,21 @@ export const copy: PageCopy = {
 
 export const experience: Role[] = [
   {
+    id: 'northeastern-ta',
+    title: 'Teaching Assistant, Web Development',
+    company: 'Northeastern University',
+    location: 'Boston, MA',
+    period: 'Fall 2025 and Fall 2026 (Sept to Dec)',
+    type: 'Teaching',
+    summary: 'Mentored 60+ students through full-stack web development and authored 6 written module guides.',
+    highlights: [
+      'Ran weekly office hours on HTML, CSS, JavaScript, and responsive design',
+      'Resolved 200+ student debugging requests across DOM manipulation, async JavaScript, and CSS layout by reproducing failures in isolated test cases and working through browser developer tools',
+    ],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Responsive design', 'Browser DevTools'],
+    skills: ['html-css', 'javascript'],
+  },
+  {
     id: 'geodechain',
     title: 'Software Engineer Intern',
     company: 'GeodeChain',
@@ -94,21 +107,6 @@ export const experience: Role[] = [
     skills: ['typescript', 'nodejs', 'express', 'bullmq', 'restapi', 'postgresql', 'react', 'playwright', 'gemini', 'llm-automation', 'makecom', 'distributed-systems'],
   },
   {
-    id: 'northeastern-ta',
-    title: 'Teaching Assistant, Web Development',
-    company: 'Northeastern University',
-    location: 'Boston, MA',
-    period: 'Sept 2025 to Dec 2025',
-    type: 'Teaching',
-    summary: 'Mentored 60+ students through full-stack web development and authored 6 written module guides.',
-    highlights: [
-      'Ran weekly office hours on HTML, CSS, JavaScript, and responsive design',
-      'Resolved 200+ student debugging requests across DOM manipulation, async JavaScript, and CSS layout by reproducing failures in isolated test cases and working through browser developer tools',
-    ],
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Responsive design', 'Browser DevTools'],
-    skills: ['html-css', 'javascript'],
-  },
-  {
     id: 'accenture',
     title: 'Software Engineer',
     company: 'Accenture',
@@ -124,6 +122,21 @@ export const experience: Role[] = [
     ],
     technologies: ['React', 'JavaScript', 'REST APIs', 'AJAX', 'WCAG 2.1', 'Java', 'MongoDB', 'Express.js', 'Node.js', 'JWT'],
     skills: ['react', 'javascript', 'restapi', 'wcag', 'java', 'mongodb', 'express', 'nodejs', 'jwt', 'wordpress'],
+  },
+  {
+    id: 'rove-labs',
+    title: 'Machine Learning and Data Science Intern',
+    company: 'Rove Labs',
+    location: 'Bengaluru, India',
+    period: 'Jul 2020 to Aug 2020',
+    type: 'Internship',
+    summary: 'Training and project work in machine learning and data science.',
+    highlights: [
+      'Completed an eight-week internship in machine learning and data science under the mentorship of the program director',
+      'Delivered assigned project work and a written report, evaluated and graded good by the mentor',
+    ],
+    technologies: ['Machine learning', 'Data science'],
+    skills: [],
   },
 ];
 
@@ -169,8 +182,7 @@ export const education: Degree[] = [
 // Projects, in the order they appear
 // ----------------------------------------------------------------------------
 
-// TODO(sujay): add repo and demo URLs (the resume links Burrow's GitHub and
-// demo, and the Insurance platform's GitHub).
+// TODO(sujay): add Burrow Housing's repo and demo URLs.
 export const projects: Project[] = [
   {
     id: 'burrow-housing',
@@ -210,6 +222,7 @@ export const projects: Project[] = [
     title: 'Insurance Data Orchestration Platform',
     summary: 'Event-driven REST platform with caching, schema validation, and full-text search.',
     headline: { value: '120ms → 35ms', label: 'API response time, with Redis caching and ETags' },
+    repoUrl: 'https://github.com/sujay-sn/Insurance-Data-Orchestration-Platform',
     description:
       'A Node.js REST API for insurance data built around event-driven services. Writes flow through RabbitMQ into Elasticsearch for full-text search, reads are cached in Redis with ETag-based conditional requests, and every payload is checked against JSON Schema.',
     status: 'completed',
@@ -235,6 +248,7 @@ export const projects: Project[] = [
   {
     id: 'stockwise',
     title: 'StockWise',
+    repoUrl: 'https://github.com/sujay-sn/StockWise',
     summary: 'Stock trading and investment platform with AI-assisted analysis and live market data.',
     description:
       'A trading platform that pairs live market data with AI-generated, portfolio-aware analysis. Includes role-based access, identity verification with document upload, Stripe payments, and portfolio charts.',
@@ -263,6 +277,7 @@ export const projects: Project[] = [
   {
     id: 'adaptive-artisan',
     title: 'The Adaptive Artisan',
+    repoUrl: 'https://github.com/sujay-sn/adaptive-artisan',
     summary: 'This site: a working Material 3 Expressive design system on the web.',
     description:
       'A portfolio built as a demonstration of Material 3 Expressive on the web, where Google\u2019s own web components are in maintenance mode. Dynamic color, spring motion, variable type, and shape morphing, built from the spec.',
@@ -370,35 +385,32 @@ export const skills: Skill[] = [
 // ----------------------------------------------------------------------------
 // Recognition: awards and certifications, newest first
 // ----------------------------------------------------------------------------
-// The two below are examples, there to build the section against. Replace
-// them with the real ones; the build warns while any example is left.
 export const awards: Award[] = [
   {
-    id: 'example-award',
-    title: 'Example award',
+    id: 'accenture-ichamp-2024',
+    title: 'iChamp Values Award',
+    type: 'iChamp',
+    from: 'Accenture Song, India',
+    date: '2024-01',
+    reason: 'For persistence, consistency, ownership, and living Accenture\u2019s core values, presented by the Lead and Managing Director of Accenture Song, ATCI India.',
+    role: 'accenture',
+    document: '/awards/accenture-ichamp-2024.pdf',
+  },
+  {
+    id: 'accenture-eco-action-2022',
+    title: 'Eco Action World Environment Day Campaign',
     type: 'Thank You',
     from: 'Accenture',
-    date: '2023-06',
-    reason: 'A placeholder until the real awards are added here.',
+    date: '2022-08',
+    reason: 'For taking part in Accenture\u2019s global Eco Action campaign on World Environment Day and making sustainability a focus.',
     role: 'accenture',
-    example: true,
+    document: '/awards/accenture-eco-action-2022.pdf',
   },
 ];
 
-// verifyUrl is the link anyone can use to confirm a certification, such as its Credly badge page.
-export const certifications: Certification[] = [
-  {
-    id: 'example-certification',
-    name: 'Example certification',
-    issuer: 'Example issuer',
-    issued: '2025-01',
-    expires: '2028-01',
-    credentialId: 'EXAMPLE-0000',
-    verifyUrl: 'https://www.credly.com/',
-    skills: ['react'],
-    example: true,
-  },
-];
+// verifyUrl is the link anyone can use to confirm a certification, such as its
+// Credly badge page. With none listed, the section shows awards only.
+export const certifications: Certification[] = [];
 
 // ----------------------------------------------------------------------------
 // Your day, for the footer room
