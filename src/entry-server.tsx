@@ -1,5 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
+import { profile } from './content/profile';
 import { projects } from './content/projects';
 import { Root } from './Root';
 import { projectPath, routeOf, setServerLocation } from './router';
@@ -22,6 +23,9 @@ export function render(path: string): string {
 export function pages(): string[] {
   return ['/', '/projects/', ...projects.map((project) => projectPath(project.id)), '/404'];
 }
+
+/** The site's address, from src/data.ts. */
+export const siteAddress = profile.website;
 
 export { routeOf };
 export { contentWarnings, validateContent } from './content/validate';

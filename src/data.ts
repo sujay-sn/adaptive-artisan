@@ -43,6 +43,7 @@ export const profile: Profile = {
   email: 'sujaysn46@gmail.com',
   github: 'https://github.com/sujay-sn',
   linkedin: 'https://linkedin.com/in/sujay-s-n',
+  website: 'https://sujaysn.dev',
   resumeUrl: 'https://drive.google.com/file/d/167Ja8OSBveQf21L6EpUo74QQuxeDxBl_/view',
   // TODO(sujay): add a portrait to public/ and set photo: '/portrait.webp'.
   summary:

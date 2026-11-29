@@ -2,18 +2,18 @@
 // build in dist-ssr/ and writes each as its own HTML file in dist/, with its
 // title, description, share card, and structured data. Pages live in folders
 // (dist/projects/burrow-housing/index.html), so their addresses end in a
-// slash. Set SITE_URL (https://example.com, no trailing slash) once there is a
-// domain, for absolute and canonical URLs.
+// slash. Absolute and canonical URLs, the sitemap, and robots.txt use the
+// site's address from src/data.ts (profile.website); SITE_URL overrides it,
+// for a preview deploy on another address.
 
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const siteUrl = process.env.SITE_URL?.replace(/\/+$/, '') || undefined;
-
 const server = await import(pathToFileURL(`${root}dist-ssr/entry-server.js`).href);
-const { render, pages, routeOf, pageHead, socialTags, escapeHtml, structuredData, projectStructuredData, validateContent, contentWarnings } = server;
+const { render, pages, routeOf, pageHead, socialTags, escapeHtml, structuredData, projectStructuredData, validateContent, contentWarnings, siteAddress } = server;
+const siteUrl = (process.env.SITE_URL || siteAddress)?.replace(/\/+$/, '') || undefined;
 
 // A mistake in src/data.ts stops the build here, with every problem named.
 const problems = validateContent();
@@ -65,6 +65,16 @@ for (const path of pages()) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
   total += 1;
+}
+
+// Search engines: every page but the not-found one, and where to find the list.
+if (siteUrl) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = pages()
+    .filter((path) => path !== '/404')
+    .map((path) => `  <url><loc>${escapeHtml(`${siteUrl}${path}`)}</loc><lastmod>${today}</lastmod></url>`);
+  await writeFile(`${root}dist/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  await writeFile(`${root}dist/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 }
 
 // The server build was only needed to render; it isn't part of the site.

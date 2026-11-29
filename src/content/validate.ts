@@ -72,7 +72,8 @@ export function validateContent(): string[] {
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) problem(`profile: "${profile.email}" doesn't look like an email address.`);
-  for (const [field, value] of [['github', profile.github], ['linkedin', profile.linkedin], ...(profile.resumeUrl ? [['resumeUrl', profile.resumeUrl]] : [])] as const) {
+  if (!/^https:\/\/[^/\s]+$/.test(profile.website)) problem('profile: website must be the site\'s https:// address with no path or trailing slash, like "https://sujaysn.dev".');
+for (const [field, value] of [['github', profile.github], ['linkedin', profile.linkedin], ...(profile.resumeUrl ? [['resumeUrl', profile.resumeUrl]] : [])] as const) {
     if (!isUrl(value)) problem(`profile: ${field} must be a full https:// address.`);
   }
   if (profile.photo && !isPublicPath(profile.photo)) problem('profile: photo must be a path in public/, starting with "/".');

@@ -15,6 +15,8 @@ export interface Profile {
   email: string;
   github: string;
   linkedin: string;
+  /** This site's address, no trailing slash. Canonical links, share cards, structured data, and the sitemap use it. */
+  website: string;
   /** Google Drive share link to the resume PDF. */
   resumeUrl?: string;
   /** Portrait for the About section. Until it exists, a monogram fills the frame. */

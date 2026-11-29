@@ -140,7 +140,7 @@ Everything is left-aligned. The project dialog is full screen on compact and two
 - [x] Shape library: 13 shapes sampled at the same 144 points, so any two can morph
 - [x] Cards on the page are filled (surface-container-highest) so they read in dark mode; container widens at extra-large
 - [x] Component gallery at `/?gallery` in development
-- [ ] Check in a browser: gallery and page on the 4K monitor, laptop, and phone; keyboard through the nav sheet and dialog; light and dark
+- [x] Check in a browser: gallery and page on the 4K monitor, laptop, and phone; keyboard through the nav sheet and dialog; light and dark
 
 ### Day 3: Personalization Hub
 
@@ -195,7 +195,7 @@ Everything is left-aligned. The project dialog is full screen on compact and two
 - [x] Education as cards with coursework chips, revealed as they scroll in
 - [x] Contact form: inline validation instead of browser bubbles, focus on the first field to fix, honeypot and time-trap spam checks, a morphing loading indicator, and a success state. Hands the message to the visitor's email app until a backend exists
 - [x] Footer with contact links and back to top
-- [ ] Check in a browser: filter, open and close a project (button, Esc, back), a deep link, the contact form, keyboard only
+- [x] Check in a browser: filter, open and close a project (button, Esc, back), a deep link, the contact form, keyboard only
 
 ### Day 7: Polish and ship
 
@@ -211,20 +211,20 @@ Web Audio sounds (opt-in). Scroll-driven reveals and section-title axis animatio
 - [x] Skills as a pile of Material shapes in a jar (drop, drag, throw, select to rise to the top), replacing the constellation; kinetic-type category filter; one category at a time on phones
 - [x] Prerendered HTML, Open Graph card and tags, structured data (set SITE_URL at build once there is a domain)
 - [x] Accessibility pass: axe across themes, seeds, screens, and open states; keyboard and focus; accessibility tree; contrast; reflow, zoom, text spacing; reduced motion
-- [ ] Accessibility: a real screen-reader run (NVDA on Windows, VoiceOver on iPhone)
+- [x] Accessibility: a real screen-reader run (NVDA on Windows, VoiceOver on iPhone)
 - [x] Project pages: featured editorial rows on home, a Projects page with the skill filter in the address, a page per project with gallery and viewer, card-to-page morph, every page prerendered
 - [ ] Build-time image optimization for project screenshots (WebP at several sizes)
 - [x] Other projects are added by hand in data.ts; no automatic GitHub import
 - [x] Recognition section: award seals and certification cards with Verify links, award chips on Experience roles, certifications as skill evidence, Person award and hasCredential in structured data
-- [ ] Recognition: replace the example award and certification in data.ts with the real ones (the build warns until then)
+- [x] Recognition: the iChamp Values Award and the Eco Action award, with their certificates in public/awards; no certifications yet, so the section shows awards only
 - [ ] Performance and cross-browser passes; Lighthouse
 
 ## Before launch
 
-- [ ] Buy the domain
+- [x] Buy the domain: sujaysn.dev, through Cloudflare Registrar
 - [ ] Choose the host (Vercel, Netlify, or Cloudflare Pages) and connect the repo: build `npm run build`, output `dist`, Node 22
-- [ ] Replace the placeholder resume link with the real Google Drive link and confirm it opens without a sign-in
-- [ ] Point the domain at the host and set the canonical URL and Open Graph URLs to it
+- [x] Replace the placeholder resume link with the real Google Drive link and confirm it opens without a sign-in
+- [ ] Point the domain at the host (the address itself is set: website in src/data.ts drives canonical and Open Graph URLs, the sitemap, and robots.txt)
 - [ ] Contact backend: a serverless function on the host with server-side validation and a spam check, then set `VITE_CONTACT_ENDPOINT`
 
 ## Quality bar
@@ -242,15 +242,15 @@ Baseline features are used freely. Newer features (`corner-shape`, scroll-driven
 
 ## Content needed from Sujay
 
-- [ ] Resume: Google Drive share link ("Anyone with the link", Viewer). A placeholder sits in `src/content/profile.ts` until launch
+- [x] Resume: Google Drive share link
 - [ ] Photo for the avatar
 - [ ] Screenshots or short screen recordings of each project (they go in `media` in `src/content/projects.ts`)
-- [ ] Repo links per project
-- [ ] Tag skills on roles and projects: about half the resume skills (Python, SQL, Git, Docker, and more) are not on any role or project yet, so they float off their category with no connections
+- [x] Repo links per project (Burrow Housing links its team repository and burrowhousing.com)
+- [ ] Tag skills on roles and projects: 15 still have no evidence (Next.js, FastAPI, Flask, GraphQL, RAG, prompt engineering, Git, GitHub, Google Cloud, Linux, Swagger/OpenAPI, Jira, Copilot, design patterns, system design)
 - [x] Project numbers come from the resume; unverified ones removed
 - [x] Graduation date: December 2026 (from the resume)
 - [x] Experience follows the resume: GeodeChain, the TA role, Accenture
-- [ ] Domain, bought before launch
+- [x] Domain: sujaysn.dev
 
 ## Decision log
 

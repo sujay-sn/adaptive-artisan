@@ -123,7 +123,7 @@ The build output in `dist/` is static and can be hosted anywhere. Two environmen
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_URL` | The site's address, for canonical links, social cards, and structured data |
+| `SITE_URL` | Overrides the site's address (`website` in `src/data.ts`, used for canonical links, social cards, structured data, and the sitemap), for example on a preview deploy |
 | `VITE_CONTACT_ENDPOINT` | Where the contact form posts. Until it is set, the form opens the visitor's email app with the message filled in |
 
 ## Browser support
