@@ -182,11 +182,12 @@ export const education: Degree[] = [
 // Projects, in the order they appear
 // ----------------------------------------------------------------------------
 
-// TODO(sujay): add Burrow Housing's repo and demo URLs.
 export const projects: Project[] = [
   {
     id: 'burrow-housing',
     title: 'Burrow Housing',
+    repoUrl: 'https://github.com/sbalsara05/Burrow-Housing',
+    demoUrl: 'https://www.burrowhousing.com/home',
     summary: 'Sublease marketplace with geospatial search, secure sign-in, and real-time messaging.',
     headline: { value: '85% → 34%', label: 'server load, after moving uploads to S3 presigned URLs' },
     description:
