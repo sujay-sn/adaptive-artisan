@@ -194,10 +194,9 @@ export const projects: Project[] = [
       'A sublease marketplace where tenants list rooms and people looking for short-term housing find them by distance. Search runs on MongoDB geospatial queries with Google Maps, chat and media uploads are built in, and sign-up is verified by email.',
     status: 'completed',
     featured: true,
-    year: '2025',
-    duration: '4 months',
-    team: 'solo project',
-    role: 'Full-stack developer and designer',
+    year: '2024',
+    team: 'team of 5',
+    role: 'Full-stack developer',
     technologies: ['React', 'Redux Toolkit', 'Node.js', 'MongoDB', 'Redis', 'AWS S3', 'Google Maps and Places API', 'Stream Chat', 'SendGrid'],
     skills: ['react', 'redux', 'nodejs', 'mongodb', 'redis', 'jwt', 'aws', 'restapi'],
     features: [
